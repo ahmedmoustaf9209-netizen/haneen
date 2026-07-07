@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Haneen 🌸</title>
+    
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <style>
+        :root {
+            --primary-color: #ffb7c5;
+            --card-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 15px;
+            color: #4a4a4a;
+            padding-bottom: 80px;
+        }
+
+        .header {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(255,183,197,0.3);
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .profile-status {
+            font-size: 18px;
+            font-weight: bold;
+            color: #d81b60;
+            margin-top: 10px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .stat-box { text-align: center; font-size: 16px; }
+        .stat-num { font-size: 22px; font-weight: bold; color: #ff5c8a; }
+
+        .card {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 { margin-top: 0; color: #333; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+
+        .habit-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .habit-row:last-child { border-bottom: none; }
+
+        button {
+            background: linear-gradient(90deg, #ff8da1, #ffb7c5);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(255,141,161,0.3);
+            transition: 0.2s;
+        }
+        button:active { transform: scale(0.95); }
+
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .prayer-btn {
+            background: #e0e0e0;
+            color: #333;
+            padding: 8px 0;
+            font-size: 12px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: none;
+        }
+        .prayer-btn.done { background: #81c784; color: white; }
+
+        .audio-player {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        select { padding: 5px; border-radius: 10px; border: 1px solid #ccc; font-family: inherit; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div style="font-size: 28px; font-weight: bold; color: #333; letter-spacing: 1px;">🌸 Haneen 🌸</div>
+        <div class="profile-status" id="rank-text">الحالة: جاري حساب رتبتك.. 🐴</div>
+        
+        <div class="stats-container">
+            <div class="stat-box">المستوى<br><span class="stat-num" id="lvl-display">1</span></div>
+            <div class="stat-box">إجمالي النقاط<br><span class="stat-num" id="pts-display">0</span></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🕌 الجانب الروحاني (نور يومك)</h2>
+        <div>
+            <span style="font-weight: bold;">الصلوات الخمس:</span>
+            <div class="prayer-grid">
+                <button class="prayer-btn" id="p1" onclick="checkPrayer('p1', 15)">الفجر</button>
+                <button class="prayer-btn" id="p2" onclick="checkPrayer('p2', 15)">الظهر</button>
+                <button class="prayer-btn" id="p3" onclick="checkPrayer('p3', 15)">العصر</button>
+                <button class="prayer-btn" id="p4" onclick="checkPrayer('p4', 15)">المغرب</button>
+                <button class="prayer-btn" id="p5" onclick="checkPrayer('p5', 15)">العشاء</button>
+            </div>
+        </div>
+        <div class="habit-row" style="margin-top: 15px;">
+            <span>📖 ورد القرآن الكريم اليومي</span>
+            <button onclick="addPoints(30, 'تقبل الله! تم تسجيل ورد القرآن الكريم')">تم القراءة (+30)</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>💪 القوة والنشاط (الجيم والماية)</h2>
+        <div class="habit-row">
+            <span>💧 شرب المايه (كوباية)</span>
+            <button onclick="addPoints(10, 'ارتواء عذب! تم تسجيل كوب الماء')">شربت كوباية (+10)</button>
+        </div>
+        <div class="habit-row">
+            <span>🏋️ تمين الجيم الصامد</span>
+            <button onclick="addPoints(50, 'عاش يا بطلة! تم تسجيل التمرين اليومي')">خلصت تمريني (+50)</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🎁 متجر المكافآت (نقاطك تساوي هدايا)</h2>
+        <div class="habit-row">
+            <span>☕ خروجة قهوة رايقة مع المطور</span>
+            <span style="color: #e91e63; font-weight: bold;">200 نقطة</span>
+        </div>
+        <div class="habit-row">
+            <span>💐 بوكيه ورد Lilies أنيق وفخم</span>
+            <span style="color: #e91e63; font-weight: bold;">600 نقطة</span>
+        </div>
+        <div class="habit-row">
+            <span>🍼 زجاجة مياه ذكية محفور عليها اسمك</span>
+            <span style="color: #e91e63; font-weight: bold;">1200 نقطة</span>
+        </div>
+        <div class="habit-row">
+            <span>🐴 تجربة ركوب خيل حقيقية ويوم مع الخيل</span>
+            <span style="color: #e91e63; font-weight: bold;">3500 نقطة</span>
+        </div>
+    </div>
+
+    <div class="audio-player">
+        <span style="font-size: 13px; font-weight: bold;">🎵 مشغل الأغاني:</span>
+        <select id="track-select" onchange="changeTrack()">
+            <option value="shofteb_einy.mp3">شفتوا بعيني - حسام حبيب</option>
+            <option value="gwa_elalb.mp3">جوة القلب - حسام حبيب</option>
+            <option value="neset_elnas.mp3">نسيت الناس - حسام حبيب</option>
+        </select>
+        <audio id="bg-audio" controls style="height: 30px; width: 130px;"></audio>
+    </div>
+
+    <script>
+        let points = parseInt(localStorage.getItem('userPoints')) || 0;
+
+        function updateUI() {
+            document.getElementById('pts-display').innerText = points;
+            let level = Math.floor(points / 200) + 1;
+            document.getElementById('lvl-display').innerText = level;
+
+            let rank = "رفيقة الخيل المبتدئة 🐴";
+            if(points >= 400) rank = "فارسة الجيم المتألقة ✨";
+            if(points >= 1200) rank = "صاحبة الحصان العربي الأصيل 🐎";
+            if(points >= 2500) rank = "ملكة الغابة الوردية 🌸👑";
+            
+            document.getElementById('rank-text').innerText = "الحالة: " + rank;
+        }
+
+        function addPoints(amount, message) {
+            points += amount;
+            localStorage.setItem('userPoints', points);
+            updateUI();
+            alert(message + "! نقاطك زادت +" + amount);
+        }
+
+        function checkPrayer(id, amount) {
+            let btn = document.getElementById(id);
+            if(!btn.classList.contains('done')) {
+                btn.classList.add('done');
+                points += amount;
+                localStorage.setItem('userPoints', points);
+                updateUI();
+            }
+        }
+
+        function changeTrack() {
+            let audio = document.getElementById('bg-audio');
+            let select = document.getElementById('track-select');
+            audio.src = select.value;
+            audio.play();
+        }
+
+        window.onload = function() {
+            updateUI();
+            document.getElementById('bg-audio').src = document.getElementById('track-select').value;
+        }
+    </script>
+</body>
+</html>
